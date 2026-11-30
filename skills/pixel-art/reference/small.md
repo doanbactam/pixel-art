@@ -47,8 +47,25 @@ d = #7a1f3d  potion shadow
 - Palette lines come before `---`: one-character key, `=`, `#rrggbb` (or `#rrggbbaa`), then an optional note.
 - `.` is always transparent. Pick keys that remind you of the material.
 
+## Worked review: hanging lantern
+
+Compare [lantern-block.txt](../examples/lantern-block.txt) with
+[lantern.txt](../examples/lantern.txt). Render each with `--size 16x16` and
+compare the 1× views before zooming.
+
+- **Silhouette:** the hole in the loop and the tapered roof identify a hanging object. The lower corners leave room between the lantern and its frame.
+- **Values:** a dark frame surrounds a warm pane. The central pane gets the largest light shape and a cooler edge separates the metal from the dark background.
+- **Clusters:** the lit center and base each form a connected shape. The small highlight is reserved for the metal lip.
+
+## Choosing at 32×32
+
+Start with Grid when the object reads as a few large masses, or when the
+character reads in one whole-canvas view. If a detailed face, a hand gesture
+or strongly overlapping forms still merge at 1×, try Construct on the same
+brief and palette. Pick using both 1× previews and keep the Grid version when
+it reads better. At this size the subject matters as much as the canvas.
+
 ## More
 
 - **Editing an existing sprite:** `python -I tools/grid.py text sprite.png > sprite.txt` prints it in this format.
 - **Animation:** one sprite text per frame with the same palette.
-- **Characters at 32 px** with detailed faces or hands that won't fit the grid cleanly: reference/large.md builds them instead.

@@ -282,3 +282,17 @@ html[lang="zh"] .rt-name { font-size: 24px; }
   .stats { gap: 28px; }
   .rt-art { height: auto; flex-wrap: wrap; }
 }
+
+.sprite-study { margin-top: 56px; }
+.study-filters { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 24px 0; }
+.study-filters label { display: grid; gap: 4px; }
+.study-filters select { font: inherit; color: inherit; background: var(--bg); border: 1px solid currentColor; padding: 4px 8px; }
+.study-summary, .study-card { padding: 16px 20px; margin-bottom: 20px; }
+.study-card h2, .study-summary p { margin-block: 0 8px; }
+.study-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.study-pair figure { margin: 0; min-width: 0; }
+.study-image { display: grid; place-items: center; min-height: 72px; padding: 10px; overflow: auto; }
+.study-image.dark { background: #1a181e; color: #f1eee8; }
+.study-image.light { background: #e8e0d0; color: #1a181e; }
+.study-image img { image-rendering: pixelated; max-width: none; }
+.study-pair figcaption { margin-top: 6px; overflow-wrap: anywhere; }

@@ -1,9 +1,11 @@
 """Render a construct Figure module and print the numbers you need to critique it.
 Writes NAME_1x.png (transparent), NAME_x6.png (on ground), NAME_views.png (grid + silhouette/squint/
 gray/flip), NAME_light.png (N·L | tone bands), NAME_head.png (12x grid crop of the top third).
-Usage: python -I tools/render_figure.py path/to/figure_module.py OUT_DIR [NAME] [--window x y w h] [--budget N]
+Usage: python -I tools/render_figure.py path/to/figure_module.py OUT_DIR [NAME] [--window x y w h] [--budget N] [--stage pose|values|final]
   --window prints that area of the final sprite as ASCII (with a ruler) to write a ("block", ...) op.
+  --stage pose shows the silhouette and --stage values shows grayscale lighting before detail ops.
 The module must define figure() -> kit.construct.Figure."""
+from dataclasses import replace
 import importlib.util
 import sys
 from pathlib import Path
@@ -73,6 +75,13 @@ def print_window(keys: np.ndarray, x: int, y: int, w: int, h: int) -> None:
 def main() -> None:
     args = sys.argv[1:]
     window = budget = None
+    stage = "final"
+    if "--stage" in args:
+        i = args.index("--stage")
+        stage = args[i + 1] if i + 1 < len(args) else ""
+        if stage not in ("pose", "values", "final"):
+            sys.exit("--stage must be pose, values or final")
+        del args[i:i + 2]
     if "--window" in args:
         i = args.index("--window")
         window = tuple(map(int, args[i + 1:i + 5]))
@@ -85,11 +94,24 @@ def main() -> None:
     name = args[2] if len(args) > 2 else src.stem
     out.mkdir(parents=True, exist_ok=True)
     fig = load(src).figure()
-    b = build(fig)
+    b = build(fig if stage == "final" else replace(fig, ops=[]))
     img = to_image(fig, b.keys)
+    if stage != "final":
+        alpha = img.getchannel("A")
+        if stage == "pose":
+            img = Image.new("RGBA", img.size, (30, 26, 36))
+        else:
+            img = img.convert("L").convert("RGBA")
+        img.putalpha(alpha)
     img.save(out / f"{name}_1x.png")
     upscale(on_bg(img, BG), 6).save(out / f"{name}_x6.png")
     sheet(img).save(out / f"{name}_views.png")
+
+    if stage != "final":
+        print(f"{stage} review: {img.width}x{img.height}")
+        if window:
+            print_window(b.keys, *window)
+        return
 
     ndl = np.clip((b.ndl + 1) / 2 * 255, 0, 255).astype(np.uint8)
     ndl[b.owner < 0] = 0

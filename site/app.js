@@ -11,7 +11,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 // ---------- copy ----------
 const S = {
   en: {
-    getSkill: "Get the skill", navBoard: "Leaderboard", navChars: "Characters", navSmall: "Small sprites", navMethod: "Method",
+    getSkill: "Get the skill", navBoard: "Leaderboard", navChars: "Characters", navSmall: "Small sprites", navStudy: "Sprite study", navMethod: "Method",
     navSkill: "Skill", eyebrowHome: "Agent skill · benchmark",
     heroA: "Pixel art, ", heroB: "written", heroC: " pixel by pixel.",
     heroLead: "pixel-art is an agent skill for pixel-perfect sprites, from 16×16 icons to 64×64 characters: every pixel on the grid, written out as text. Pixel Bench measures it with blind paired judging, including against real Eastward sprites.",
@@ -60,7 +60,7 @@ const S = {
     vsAnchor: (w, n) => `${w}–${n - w}`, of70: "/70", judgedBy: (n) => `${n} judgings`,
   },
   zh: {
-    getSkill: "获取技能", navBoard: "排行榜", navChars: "角色", navSmall: "小尺寸", navMethod: "方法", navSkill: "技能",
+    getSkill: "获取技能", navBoard: "排行榜", navChars: "角色", navSmall: "小尺寸", navStudy: "精灵图对比", navMethod: "方法", navSkill: "技能",
     eyebrowHome: "agent 技能 · 基准测试",
     heroA: "像素画，", heroB: "一格一格", heroC: "写出来。",
     heroLead: "pixel-art 是一个画完美像素精灵图的 agent 技能，从 16×16 图标到 64×64 角色：每个像素都落在网格上，以文本写出。Pixel Bench 用成对盲评来衡量它，包括与《风来之国》真实精灵图对照。",
@@ -183,7 +183,7 @@ function home() {
   ${reconSection()}
   ${conceptSection()}
   <section>
-    <h2>${t("benchTitle")}</h2><p class="note">${t("benchLead")}</p>
+    <h2>${t("benchTitle")}</h2><p class="note">${t("benchLead")} <a href="#/study">${t("navStudy")} →</a></p>
     <div class="bench">
       <a class="frame card" href="#/leaderboard">
         <h3>${t("reconName")}</h3><p class="muted small">${t("reconDesc")}</p>
@@ -605,14 +605,15 @@ function render() {
   const h = location.hash || "#/";
   const [, page, arg] = h.split("/");
   const view = { "": home, leaderboard: leaderboardPage, characters: () => (arg ? characterPage(arg) : charactersPage()), small: smallPage,
-    archive: archivePage, method: methodPage, skill: skillPage }[page || ""] || notFound;
+    archive: archivePage, study: () => '<section id="sprite-study" class="sprite-study"></section>', method: methodPage, skill: skillPage }[page || ""] || notFound;
   $("#nav").innerHTML = ROUTES.map(([href, k]) => `<a href="${href}" class="${h.startsWith(href) ? "on" : ""}">${t(k)}</a>`).join("");
   $("#main").innerHTML = view();
+  if (page === "study") window.PixelStudy.mount($("#sprite-study"), lang);
   document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
   $("#lang").textContent = lang === "zh" ? "EN" : "中文";
   document.title = t("pageTitle");
   $("#theme").textContent = html.dataset.theme === "dark" ? "☀" : "☾";
-  $("#foot").innerHTML = `<div><h4>${t("footA")}</h4>${ROUTES.map(([href, k]) => `<a href="${href}">${t(k)}</a>`).join("")}<a href="#/archive">${t("archiveName")}</a></div>
+  $("#foot").innerHTML = `<div><h4>${t("footA")}</h4>${ROUTES.map(([href, k]) => `<a href="${href}">${t(k)}</a>`).join("")}<a href="#/study">${t("navStudy")}</a><a href="#/archive">${t("archiveName")}</a></div>
     <div style="max-width:520px"><h4>${t("footB")}</h4><a href="${REPO}">github.com/junyudev/pixel-art</a><p>${t("footNote")}</p></div>`;
   if (!arg) window.scrollTo(0, 0);
   clearInterval(heroTimer);

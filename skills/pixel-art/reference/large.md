@@ -44,6 +44,20 @@ Setup is in SKILL.md. Run tools from the skill folder (they add it to `sys.path`
 
 ## Workflow
 
+### Three review passes at 1×
+
+| Pass | Render | Decide before moving on |
+| --- | --- | --- |
+| Pose | `python -I tools/render_figure.py fig.py out/ pose --stage pose` | Read the silhouette on light and dark. Locate the weight-bearing foot, gesture and prop. Change the regions until these read at game size. |
+| Values | `python -I tools/render_figure.py fig.py out/ values --stage values` | Check one light direction, one clear focal area and enough value separation for overlapping forms. Change the ramps, region order or shadow shapes. |
+| Detail | `python -I tools/render_figure.py fig.py out/ final --budget 16` | Draw face, hands and props at their final pixel size. Identify the age, action and materials from the 1× render. Export sprite text and rerender it for delivery. |
+
+Save the three named previews so someone can see which pass changed the reading.
+Use the steps below for specific problems. If a region fights the intended pose or
+shadow, simplify it and finish the area in sprite text. Keep that text as the
+editable source and retain the figure module that produced the base.
+
+
 1. **Style card.** If `styles/<style>.md` exists, read it.
    - Otherwise, with clean sprites: run `tools/style_stats.py` over them for the numbers.
    - With screenshots only: `tools/native.py` and `tools/zoom.py` measure sizes. Their colors and shading are unreliable, because screenshots carry engine grading.
@@ -258,3 +272,10 @@ Write regions as a function of a pose dict (joint coordinates) and rebuild every
 - **Head share above 45 %** on an adult reads as chibi / RPG Maker.
 - **Busy textures:** checker rope, camo-like trouser shading and a speckled beard. Each texture reads better as one or two shapes.
 - **Misreads that rules alone missed** and a fresh reader caught: a dark bar under the nose plus chin dots read as stubble on a woman; a fish with no eye read as a cleaver; boots with no cuff read as trousers; purple eye bags read as bruises.
+
+## Worked review: courier
+
+Run the three review passes on [courier.py](../examples/courier.py). At 1× the
+sloped cap and staggered feet set the stance. The bag and letter sit apart
+in value. The final pass adds the bag strap, face and fold of the envelope.
+Compare the three previews before editing the eye or hand.

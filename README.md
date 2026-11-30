@@ -31,3 +31,7 @@ Everything is on [pixel.jyu.app](https://pixel.jyu.app): every drawing next to i
 ## License
 
 MIT for the code (see LICENSE). Eastward © Pixpil: the original sprites and the Eastward style data are used with permission.
+
+## Run a new sprite study
+
+Use the [paired-study workflow](bench/README.md) to prepare trials, validate sprite text and PNGs, collect blind reviews and publish reviewed exports to the Sprite study page.

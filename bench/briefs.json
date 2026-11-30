@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "suite": "sprite-screening-v1",
+  "split": "screening",
+  "budget": {"revisions": 2},
+  "briefs": [
+    {"id":"health-potion","title":"Health potion","size":[16,16],"kind":"object","colors":10,"prompt":"Draw a side-view glass potion bottle with a visible cork, a red fill line and a shoulder that narrows into the neck. Give the glass one intentional glint."},
+    {"id":"broken-key","title":"Broken key","size":[16,16],"kind":"object","colors":8,"prompt":"Draw a side-view brass key with a loop bow and an unmistakably snapped tooth. Keep the void in the bow and the break readable at game size."},
+    {"id":"seed-pouch","title":"Seed pouch","size":[16,16],"kind":"object","colors":8,"prompt":"Draw a cloth pouch with a gathered mouth and a tied cord in front view from slightly above. Use a simple seed emblem as the accent."},
+    {"id":"hanging-lantern","title":"Hanging lantern","size":[16,16],"kind":"object","colors":10,"prompt":"Draw a cool metal lantern with a raised loop handle and a warm light inside. Show the frame and lit panes using hard edges."},
+    {"id":"old-kettle","title":"Old kettle","size":[32,32],"kind":"object","colors":12,"prompt":"Draw a used enamel kettle in three-quarter view, with an arched handle and a tapering spout. Use a single chip to show wear."},
+    {"id":"trail-boot","title":"Trail boot","size":[32,32],"kind":"object","colors":12,"prompt":"Draw one hiking boot from the side. Show a thick tread, a distinct toe cap and a small group of light laces."},
+    {"id":"letter-carrier","title":"Letter carrier","size":[32,32],"kind":"character","colors":12,"prompt":"Draw a full-body letter carrier facing slightly to the right. A shoulder satchel and a pale envelope should identify the trade while the hat and face remain readable."},
+    {"id":"watch-repairer","title":"Watch repairer","size":[32,32],"kind":"character","colors":12,"prompt":"Draw a full-body watch repairer standing front three-quarter with a loupe held near one eye. Show the gesture and the silhouette of the hand before clothing detail."},
+    {"id":"boatbuilder","title":"Boatbuilder","size":[48,64],"kind":"character","colors":16,"prompt":"Draw an older boatbuilder in front three-quarter view slightly from above. Give them a square working stance, weathered face and a short wooden plane held down by one thigh."},
+    {"id":"mushroom-grower","title":"Mushroom grower","size":[48,64],"kind":"character","colors":16,"prompt":"Draw a young adult mushroom grower in a relaxed front three-quarter idle viewed slightly from above. Use tall boots and a shallow basket with two clearly readable mushroom caps."},
+    {"id":"shopkeeper","title":"Shopkeeper","size":[48,64],"kind":"character","colors":16,"prompt":"Draw a middle-aged shopkeeper in front three-quarter view slightly from above. One hand rests on their hip and the other holds a paper parcel. Give the stance a confident weight shift and the apron one memorable accent."},
+    {"id":"tired-courier","title":"Tired courier","size":[48,64],"kind":"character","colors":16,"prompt":"Draw a tired adult courier in front three-quarter view slightly from above, resting one foot on its toe while leaning on a walking stick. Show the effort through posture and a worn fabric bag."}
+  ]
+}

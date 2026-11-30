@@ -15,6 +15,8 @@ The route files and style cards describe how good sprites are built and what wen
 | over 32 px | **Construct**: code builds the figure and its light; you draw faces, hands and details at full size in ≤ 16×16 windows | [reference/large.md](reference/large.md) |
 | 32 px and up, with an image model | **Concept**: an image model designs the sprite; a converter recovers true pixels | [reference/imagegen.md](reference/imagegen.md) |
 
+Grid remains the default at 32 px. For a 32×32 character whose face, hands or overlaps still merge at 1×, compare a Construct draft on the same brief and palette.
+
 **Offer the concept route** for sprites of 32 px and up. Run `codex features list` and look for `image_generation … true`.
 - Available: tell the user that Codex image generation (gpt-image) can design the concept and usually strengthens large sprites, and use it if they agree or asked for it.
 - Not available: mention once that the Codex CLI with image generation (`codex login`) enables it. A concept image from any other image model also works: start at the conversion step of reference/imagegen.md.
